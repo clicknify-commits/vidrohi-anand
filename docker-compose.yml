@@ -16,7 +16,9 @@ services:
     restart: unless-stopped
     env_file: .env
     ports:
-      - "127.0.0.1:3000:3000"
+      # Host port is configurable: this VPS already runs other Next.js apps on
+      # 3000/3001, so 3002 is the default here.
+      - "127.0.0.1:${APP_PORT:-3002}:3000"
     healthcheck:
       test:
         [

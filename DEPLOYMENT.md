@@ -147,9 +147,13 @@ pm2 start deploy/ecosystem.config.cjs && pm2 save && pm2 startup
 
 ### B4. Nginx + HTTPS (both paths)
 
+The container binds to `127.0.0.1:3002` by default (`APP_PORT` overrides it) so
+it does not collide with other apps on ports 3000/3001, and the script leaves
+existing nginx sites, Docker projects and firewall rules untouched.
+
 ```bash
 cp deploy/nginx.conf /etc/nginx/sites-available/vidrohi-anand
-nano /etc/nginx/sites-available/vidrohi-anand     # replace server_name
+sed -i -e 's/__DOMAIN__/YOUR_DOMAIN/g' -e 's/__APP_PORT__/3002/g' /etc/nginx/sites-available/vidrohi-anand
 ln -s /etc/nginx/sites-available/vidrohi-anand /etc/nginx/sites-enabled/
 nginx -t && systemctl reload nginx
 certbot --nginx -d YOUR_DOMAIN -d www.YOUR_DOMAIN
